@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Ahren's Insulin Calculator</title>
+  <meta name="description" content="Mealtime insulin calculator from Ahren's sliding-scale sheet.">
+  <meta name="theme-color" content="#e7eef0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12181b" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ahren Insulin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Ahren's Insulin Calculator</h1>
+      <p id="ruleLine" class="rules"></p>
+      <p id="customBanner" class="banner custom" hidden>Custom dose rules are on. A parent can change them in Parent settings.</p>
+      <p class="long-acting">Long-acting insulin: 3 units once a day at 7:30 PM.</p>
+      <p class="install-hint">On iPhone, open this in Safari, tap Share, then Add to Home Screen.</p>
+    </header>
+
+    <section class="card" aria-label="Meal">
+      <label class="field" for="bg">
+        <span class="name">Blood sugar <span class="unit">mg/dL</span></span>
+        <input id="bg" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="6" aria-describedby="meterNote">
+      </label>
+      <p id="meterNote" class="meter-note" hidden></p>
+      <div class="meter-row">
+        <button type="button" id="meterLo">Meter says LO</button>
+        <button type="button" id="meterHi">Meter says HI</button>
+      </div>
+
+      <label class="field" for="carbs">
+        <span class="name">Carbs <span class="unit">grams</span></span>
+        <input id="carbs" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="7">
+      </label>
+
+      <details id="foods" class="foods">
+        <summary>Add a food <span class="approx">(approximate)</span></summary>
+        <div id="chips" class="chips"></div>
+        <p id="addedLine" class="added" hidden></p>
+        <div class="food-actions">
+          <button type="button" id="undoFood" class="quiet" hidden>Undo last food</button>
+          <button type="button" id="clearCarbs" class="quiet" hidden>Clear carbs</button>
+        </div>
+        <p class="food-note">Packages differ. If blood sugar is under 70, treat the low first. Do not count that sugar as a meal.</p>
+      </details>
+
+      <button type="button" id="calcBtn" class="calculate">Calculate</button>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden></section>
+
+    <section class="card history" aria-label="History">
+      <button type="button" id="historyToggle" class="history-toggle" aria-expanded="false" aria-controls="historyPanel">History</button>
+      <div id="historyPanel" hidden>
+        <p id="historyEmpty" class="empty">No meals saved yet.</p>
+        <ol id="historyList"></ol>
+        <button type="button" id="clearHistory" class="quiet">Clear</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Based on Ahren's sliding-scale sheet from his care team. Always follow your doctor; ask a parent if anything looks wrong.</p>
+      <p id="offlineStatus" class="offline">Open this page once online and it will work offline.</p>
+      <button type="button" id="parentLink" class="text-btn">Parent settings</button>
+      <p class="hold-hint">Or press and hold the title.</p>
+    </footer>
+
+    <section id="settingsPanel" class="card settings" hidden>
+      <h2>Parent settings</h2>
+      <p class="settings-lead">These match the sliding-scale sheet at 100, 200, and 150. Change them only if the care team said to.</p>
+      <label class="setting" for="gramsPerUnit">Grams of carb for 1 unit
+        <input id="gramsPerUnit" inputmode="decimal" autocomplete="off">
+      </label>
+      <label class="setting" for="mgdlPerUnit">mg/dL for 1 correction unit
+        <input id="mgdlPerUnit" inputmode="decimal" autocomplete="off">
+      </label>
+      <label class="setting" for="goal">Blood sugar goal
+        <input id="goal" inputmode="decimal" autocomplete="off">
+      </label>
+      <p id="settingsError" class="settings-error" hidden></p>
+      <div class="settings-actions">
+        <button type="button" id="saveSettings" class="calculate slim">Save</button>
+        <button type="button" id="resetSettings" class="quiet">Use the sheet defaults</button>
+        <button type="button" id="closeSettings" class="quiet">Close</button>
+      </div>
+    </section>
+  </main>
+  <noscript>This calculator needs JavaScript. After one online visit it can work offline.</noscript>
+  <script src="dosing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
